@@ -1,24 +1,24 @@
 <!doctype html>
 <!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
-<html lang="en" data-skin="warm" data-gift="1">
+<html lang="en" data-skin="utility" data-gift="5">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>APP NAME</title>
-  <meta name="description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="theme-color" content="#FBF6EE">
+  <title>Tag It</title>
+  <meta name="description" content="Type names and a short note, pick a style, and print a sheet of gift tags on A4 or US Letter. Nothing leaves your device.">
+  <meta name="theme-color" content="#F7F6F3">
 
-  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+  <!-- Open Graph and Twitter. Replace the gift-05-tag-it host after the Vercel URL exists.
        Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="APP NAME">
-  <meta property="og:description" content="REPLACE: one sentence on what this gift does.">
-  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
-  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta property="og:title" content="Tag It">
+  <meta property="og:description" content="Type names and a short note, pick a style, and print a sheet of gift tags on A4 or US Letter. Nothing leaves your device.">
+  <meta property="og:image" content="https://gift-05-tag-it.vercel.app/og/og.png">
+  <meta property="og:url" content="https://gift-05-tag-it.vercel.app/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="APP NAME">
-  <meta name="twitter:description" content="REPLACE: one sentence on what this gift does.">
-  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta name="twitter:title" content="Tag It">
+  <meta name="twitter:description" content="Type names and a short note, pick a style, and print a sheet of gift tags on A4 or US Letter. Nothing leaves your device.">
+  <meta name="twitter:image" content="https://gift-05-tag-it.vercel.app/og/og.png">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -28,29 +28,86 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header" id="site-header"></header>
+  <header class="site-header no-print" id="site-header"></header>
 
   <main class="site-main" id="main" tabindex="-1">
-    <div class="hero-band">
+    <div class="hero-band no-print">
       <div class="container container--narrow">
+        <svg class="hero-tag" viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+          <g class="hero-swing">
+            <path d="M60 4c-10 8-14 14-8 20" fill="none" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M34 26h52a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4V30a4 4 0 0 1 4-4Z" fill="var(--surface)" stroke="var(--text)" stroke-width="2"/>
+            <path d="M34 26h52a4 4 0 0 1 4 4v10H30V30a4 4 0 0 1 4-4Z" fill="var(--accent)"/>
+            <circle cx="60" cy="33" r="3.2" fill="var(--surface)"/>
+            <path d="M40 54h40M40 63h40M40 72h24" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </svg>
         <p class="eyebrow" id="gift-eyebrow"></p>
-        <h1 class="fx-fade-rise" id="app-title">APP NAME</h1>
-        <p class="fx-fade-rise" style="--i: 1">REPLACE: what this gift does, in a sentence or two.</p>
+        <h1 class="fx-fade-rise" id="app-title">Tag It</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Type the names, add a short note, and print a sheet of gift tags. Ten tags a page, on A4 or US Letter.</p>
       </div>
     </div>
-    <div class="container container--narrow">
-      <!-- App content goes here -->
+    <div class="container container--narrow no-print">
+      <form class="controls card" id="controls" autocomplete="off" novalidate>
+        <div class="field">
+          <label for="names">Names, one per line <span class="opt">(up to 100)</span></label>
+          <textarea id="names" rows="5" spellcheck="false" autocapitalize="words"></textarea>
+          <p class="hint" id="names-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="from">From <span class="opt">(optional)</span></label>
+            <input id="from" type="text" maxlength="30" enterkeyhint="next">
+          </div>
+          <div class="field">
+            <label for="note">Note <span class="opt">(optional, up to 70 characters)</span></label>
+            <input id="note" type="text" maxlength="70" enterkeyhint="done">
+          </div>
+        </div>
+        <fieldset class="choice">
+          <legend>Style</legend>
+          <label class="tap-row"><input type="radio" name="style" value="classic"> Classic <span class="opt">framed, centered</span></label>
+          <label class="tap-row"><input type="radio" name="style" value="ribbon"> Ribbon <span class="opt">colored band</span></label>
+          <label class="tap-row"><input type="radio" name="style" value="plain"> Plain <span class="opt">light on ink</span></label>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Paper</legend>
+          <label class="tap-row"><input type="radio" name="paper" value="A4"> A4</label>
+          <label class="tap-row"><input type="radio" name="paper" value="Letter"> US Letter</label>
+        </fieldset>
+        <div class="actions">
+          <button type="button" class="btn" id="print-btn">Print or save as PDF</button>
+          <button type="button" class="btn btn--ghost" id="clear-btn">Clear and start over</button>
+        </div>
+        <p class="hint" id="sheet-status" role="status" aria-live="polite"></p>
+        <details class="print-help">
+          <summary>Printing tips</summary>
+          <ul>
+            <li>In the print dialog, choose the same paper size you picked here, scale 100% (not "fit to page"), and turn headers and footers off.</li>
+            <li>To save a PDF, pick "Save as PDF" as the printer (Chrome) or the PDF menu at the bottom left (Safari on a Mac).</li>
+            <li>Tags are 88 x 48 mm. Cut along the dashed lines and punch the circle for string.</li>
+            <li>The ribbon style uses a block of color. Turn on "Background graphics" in Chrome if it prints blank.</li>
+          </ul>
+        </details>
+        <p class="hint">Your names and settings are saved only in this browser on this device. Nothing is sent anywhere. Use "Clear and start over" on a shared computer.</p>
+      </form>
+    </div>
 
+    <section class="preview" aria-label="Sheet preview">
+      <div class="container no-print"><h2 class="preview-title">Preview</h2></div>
+      <div class="sheets" id="sheets"></div>
+    </section>
+
+    <div class="container container--narrow no-print">
       <p class="data-as-of" id="data-as-of" hidden></p>
-
       <div class="share">
-        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <button type="button" class="btn btn--ghost" id="share-btn">Share this app</button>
         <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
         <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
       </div>
     </div>
   </main>
 
-  <footer class="site-footer" id="site-footer"></footer>
+  <footer class="site-footer no-print" id="site-footer"></footer>
 </body>
 </html>

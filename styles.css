@@ -5,3 +5,86 @@
 /* App-specific styles go below. Use token variables only; no hard-coded colours. */
 .share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
 .share input { width: 100%; max-width: 32rem; }
+
+/* ---- Tag It ---- */
+[hidden] { display: none !important; }
+.site-main { min-width: 0; max-width: 100%; overflow-x: clip; }
+.lede { color: var(--muted); }
+.hero-tag { display: block; width: clamp(72px, 20vw, 104px); margin-bottom: var(--space-3); }
+.hero-swing { transform-origin: 60px 8px; transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) { .hero-swing { animation: tag-swing 5s ease-in-out infinite alternate; } }
+@keyframes tag-swing { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+.controls { margin-top: var(--space-6); display: grid; gap: var(--space-5); }
+.field { min-width: 0; }
+.field-row { display: grid; gap: var(--space-5); }
+@media (min-width: 40rem) { .field-row { grid-template-columns: 1fr 1fr; } }
+.controls textarea, .controls input[type="text"] { width: 100%; }
+.controls textarea { resize: vertical; min-height: 7.5rem; }
+.opt { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+.hint { color: var(--muted); font-size: var(--text-sm); margin: var(--space-2) 0 0; }
+.hint:empty { display: none; }
+.choice { border: 0; padding: 0; margin: 0; min-width: 0; }
+.choice legend { font-weight: 600; padding: 0; margin-bottom: var(--space-1); }
+.choice .tap-row { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.print-help > summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }
+.print-help ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: var(--text-sm); }
+.print-help li { margin-bottom: var(--space-2); }
+.share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+.share input { width: 100%; max-width: 32rem; }
+
+/* Preview: sheets are real mm size, scaled down with a transform to fit the screen. */
+.preview { margin-top: var(--space-7); }
+.preview-title { font-size: var(--text-xl); margin: 0 0 var(--space-3); }
+.sheets { display: grid; justify-items: center; gap: var(--space-5); width: 100%; max-width: 60rem; margin: 0 auto; padding: 0 var(--space-4); box-sizing: border-box; }
+.sheet-wrap { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.sheet { box-sizing: border-box; background: #fff; color: #111; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+.sheet-grid { display: grid; }
+.empty { color: var(--muted); margin: 0; }
+
+/* Tags. Sizes in mm so print and preview match. Colors: ink is near-black, accent is the app accent. */
+.tag { position: relative; box-sizing: border-box; overflow: hidden; border: 0.25mm dashed #8a8a8a; font-family: var(--font-sans); color: #111; break-inside: avoid; }
+.tag p { margin: 0; max-width: none; overflow-wrap: anywhere; }
+.tag-hole { position: absolute; top: 4mm; left: 4mm; width: 4mm; height: 4mm; border-radius: 50%; border: 0.3mm solid #555; background: #fff; z-index: 2; }
+.tag-body { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+.tag-label { font-size: 2.6mm; letter-spacing: 0.25em; text-transform: uppercase; color: #555; }
+.tag-name { font-weight: 700; line-height: 1.1; }
+.tag-note { font-size: 3.2mm; line-height: 1.25; color: #333; margin-top: 1.5mm !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tag-from { font-size: 3mm; color: #444; margin-top: 1.5mm !important; }
+.tier-1 .tag-name { font-size: 9mm; } .tier-2 .tag-name { font-size: 7mm; } .tier-3 .tag-name { font-size: 5.5mm; } .tier-4 .tag-name { font-size: 4.4mm; }
+
+.tag--classic { font-family: var(--font-serif); }
+.tag--classic::before { content: ""; position: absolute; inset: 2mm; border: 0.5mm solid #111; border-radius: 1.5mm; }
+.tag--classic .tag-body { align-items: center; text-align: center; padding: 6mm 9mm 5mm; }
+.tag--classic .tag-name { font-weight: 600; letter-spacing: -0.01em; }
+.tag--classic .tag-hole { left: 50%; top: 4.5mm; margin-left: -2mm; }
+.tag--classic .tag-body { padding-top: 9mm; }
+
+.tag--ribbon .tag-body { padding: 0; justify-content: flex-start; }
+.tag--ribbon .tag-label { position: absolute; top: 3.6mm; left: 11mm; color: #fff; opacity: 0.9; }
+.tag--ribbon .tag-name { background: var(--accent); color: #fff; height: 19mm; box-sizing: border-box; padding: 0 5mm 2.5mm 11mm; display: flex; align-items: flex-end; width: 100%; }
+.tag--ribbon .tag-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.tag--ribbon .tag-note { margin: 3mm 5mm 0 !important; font-size: 3.6mm; }
+.tag--ribbon .tag-from { margin: 1.5mm 5mm 0 !important; font-style: italic; }
+.tag--ribbon.tier-1 .tag-name { font-size: 7.5mm; } .tag--ribbon.tier-2 .tag-name { font-size: 6mm; } .tag--ribbon.tier-3 .tag-name { font-size: 4.8mm; } .tag--ribbon.tier-4 .tag-name { font-size: 3.9mm; }
+
+.tag--plain .tag-body { padding: 5mm 6mm 5mm 14mm; align-items: flex-start; font-family: var(--font-sans); }
+.tag--plain .tag-label { font-family: var(--font-mono); letter-spacing: 0.1em; }
+.tag--plain .tag-name { padding-bottom: 1.5mm; border-bottom: 0.4mm solid #111; width: 100%; }
+.tag--plain.tier-1 .tag-name { font-size: 8mm; } .tag--plain.tier-2 .tag-name { font-size: 6.5mm; } .tag--plain.tier-3 .tag-name { font-size: 5.2mm; } .tag--plain.tier-4 .tag-name { font-size: 4.2mm; }
+.tag--plain .tag-hole { left: 4mm; top: 4mm; }
+
+/* Print: only the sheets, one per page, no transform, no frame. Paper size comes from the @page rule set in app.js. */
+@media print {
+  .no-print { display: none !important; }
+  html, body { background: #fff; }
+  .site-main { padding: 0; margin: 0; overflow: visible; }
+  .preview { margin: 0; }
+  .sheets { display: block; max-width: none; padding: 0; margin: 0; }
+  .sheet-wrap { width: auto !important; height: auto !important; overflow: visible; border: 0; border-radius: 0; background: none; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-child { break-after: auto; page-break-after: auto; }
+  .sheet { transform: none; }
+  .tag-name, .tag--ribbon .tag-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
