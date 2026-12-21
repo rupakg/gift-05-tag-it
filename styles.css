@@ -51,11 +51,12 @@
 .tag-hole { position: absolute; top: 3.5mm; left: 4.5mm; width: 4mm; height: 4mm; border-radius: 50%; border: 0.3mm solid #555; background: #fff; z-index: 2; }
 .tag-icon { flex: none; width: 21mm; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding-top: 6mm; color: var(--c); }
 .tag-icon svg { width: 14mm; height: 14mm; display: block; }
-.tag-body { flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 3mm 5mm 3mm 1.5mm; }
+.tag-body { flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; padding: 3mm 5mm 2.6mm 1.5mm; }
+.tag-main { align-self: stretch; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: inherit; }
 .tag-label { font-size: 2.5mm; letter-spacing: 0.28em; text-transform: uppercase; color: var(--c); font-weight: 600; }
 .tag-name { font-weight: 700; line-height: 1.1; }
 .tag-note { font-size: 3.2mm; line-height: 1.25; color: #333; margin-top: 1.6mm !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tag-from { font-size: 3mm; color: #444; margin-top: 1.4mm !important; font-style: italic; }
+.tag-from { font-size: 3mm; line-height: 1.2; color: #444; margin-top: 1mm !important; font-style: italic; align-self: stretch; }
 .tier-1 .tag-name { font-size: 8.5mm; } .tier-2 .tag-name { font-size: 6.6mm; } .tier-3 .tag-name { font-size: 5.1mm; } .tier-4 .tag-name { font-size: 4mm; }
 
 /* Classic: serif, a second thin frame inside the colored border, a dotted divider after the icon. */

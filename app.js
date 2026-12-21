@@ -84,9 +84,11 @@ function tagEl(t, style, color, icon) {
   const ic = document.createElement("div"); ic.className = "tag-icon"; ic.setAttribute("aria-hidden", "true");
   if (icon !== "none") ic.innerHTML = ICONS[icon].svg;
   const body = document.createElement("div"); body.className = "tag-body";
-  body.append(p("tag-label", "To"), p("tag-name", t.to));
-  if (t.note) body.append(p("tag-note", t.note));
-  if (t.from) body.append(p("tag-from", `From ${t.from}`));
+  const main = document.createElement("div"); main.className = "tag-main";
+  main.append(p("tag-label", "To"), p("tag-name", t.to));
+  if (t.note) main.append(p("tag-note", t.note));
+  body.append(main);
+  if (t.from) body.append(p("tag-from", `From ${t.from}`)); // sits at the bottom of the card
   a.append(hole, ic, body);
   return a;
 }
