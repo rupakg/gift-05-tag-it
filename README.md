@@ -15,7 +15,7 @@ Try it: [Tag It](https://gift-05-tag-it.vercel.app/)
 3. Choose a style: Classic (double frame, centered), Ribbon (solid color strip) or Plain (clean line). Pick a border color (red, green, gold or blue) and an icon for the left of the tag: tree, star, holly, gift, snowflake, candy cane, bell or none.
 4. Choose the paper, A4 or US Letter. The app picks one from your language and you can change it.
 5. Check the preview, then press **Print or save as PDF**. In the print dialog use the same paper size, scale 100%, and turn headers and footers off. Choose "Save as PDF" to keep a file.
-6. Cut along the dashed lines and punch the circle for string. Use **Clear and start over** on a shared computer.
+6. Cut along the outside edge of each border and punch the circle for string. Use **Clear and start over** on a shared computer.
 
 ## Stack
 

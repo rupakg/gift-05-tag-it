@@ -2,26 +2,33 @@
   <rect width="1200" height="630" fill="#F7F6F3"/>
   <text x="80" y="120" font-size="26" letter-spacing="5" fill="#787774">PLAYING SANTA: GIFTS UNWRAPPED</text>
   <text x="80" y="300" font-size="120" font-weight="700" fill="#111">Tag It</text>
-  <text x="80" y="370" font-size="34" fill="#4a4a48">Names, a short note, three styles.</text>
+  <text x="80" y="370" font-size="34" fill="#4a4a48">Names, a note, a color and an icon.</text>
   <text x="80" y="418" font-size="34" fill="#4a4a48">Print a sheet on A4 or US Letter.</text>
   <rect x="80" y="486" width="170" height="52" rx="6" fill="#1F5F8B"/>
   <text x="165" y="521" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">Gift 5</text>
-  <!-- tags -->
+  <!-- tags: Ribbon (green, gift) and Classic (red, tree) -->
   <g transform="rotate(-6 860 300)">
-    <rect x="690" y="150" width="340" height="190" rx="8" fill="#fff" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="8 6"/>
-    <rect x="690" y="150" width="340" height="74" rx="8" fill="#1F5F8B"/><rect x="690" y="200" width="340" height="24" fill="#1F5F8B"/>
-    <circle cx="722" cy="178" r="11" fill="#fff"/>
-    <text x="748" y="172" font-size="14" letter-spacing="3" fill="#fff">TO</text>
-    <text x="748" y="208" font-size="38" font-weight="700" fill="#fff">Maya</text>
-    <text x="718" y="268" font-size="22" fill="#333">Open me last</text>
-    <text x="718" y="304" font-size="20" font-style="italic" fill="#444">From Sam</text>
+    <defs><clipPath id="r1"><rect x="690" y="140" width="340" height="190" rx="16"/></clipPath></defs>
+    <rect x="690" y="140" width="340" height="190" rx="16" fill="#fff"/>
+    <g clip-path="url(#r1)"><rect x="690" y="140" width="96" height="190" fill="#1E6B3A"/></g>
+    <rect x="692.5" y="142.5" width="335" height="185" rx="14" fill="none" stroke="#1E6B3A" stroke-width="5"/>
+    <circle cx="718" cy="168" r="10" fill="#fff"/>
+    <rect x="708" y="246" width="60" height="40" rx="4" fill="#fff"/><rect x="703" y="232" width="70" height="17" rx="4" fill="#fff"/><rect x="734" y="232" width="8" height="54" fill="#1E6B3A"/><path d="M738 232c-14 0-24-6-21-14 3-6 15-4 21 14Zm0 0c14 0 24-6 21-14-3-6-15-4-21 14Z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+    <text x="814" y="212" font-size="14" letter-spacing="4" font-weight="700" fill="#1E6B3A">TO</text>
+    <text x="814" y="256" font-size="46" font-weight="700" fill="#111">Maya</text>
+    <rect x="814" y="266" width="190" height="3" fill="#1E6B3A"/>
+    <text x="814" y="296" font-size="21" fill="#333">Open me last</text>
+    <text x="814" y="318" font-size="17" font-style="italic" fill="#444">From Sam</text>
   </g>
   <g transform="rotate(5 900 470)">
-    <rect x="760" y="380" width="330" height="170" rx="8" fill="#fff" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="8 6"/>
-    <rect x="776" y="396" width="298" height="138" rx="8" fill="none" stroke="#111" stroke-width="3"/>
-    <circle cx="925" cy="414" r="9" fill="#fff" stroke="#555" stroke-width="2"/>
-    <text x="925" y="446" font-size="12" letter-spacing="4" fill="#555" text-anchor="middle">TO</text>
-    <text x="925" y="490" font-size="44" font-weight="600" font-family="Georgia, serif" fill="#111" text-anchor="middle">Grandma</text>
-    <text x="925" y="520" font-size="18" font-family="Georgia, serif" fill="#333" text-anchor="middle">Warm wishes</text>
+    <rect x="760" y="380" width="340" height="190" rx="16" fill="#fff" stroke="#B3261E" stroke-width="6"/>
+    <rect x="770" y="390" width="320" height="170" rx="10" fill="none" stroke="#B3261E" stroke-width="2" opacity="0.55"/>
+    <circle cx="790" cy="410" r="9" fill="#fff" stroke="#555" stroke-width="2"/>
+    <path d="M812 444 834 474h-12l24 30h-68l24-30h-12Z" fill="#B3261E"/><rect x="806" y="504" width="12" height="16" rx="2" fill="#B3261E"/>
+    <line x1="858" y1="402" x2="858" y2="548" stroke="#B3261E" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+    <text x="980" y="448" font-size="13" letter-spacing="5" font-weight="700" fill="#B3261E" text-anchor="middle">TO</text>
+    <text x="980" y="494" font-size="40" font-weight="600" font-family="Georgia, serif" fill="#111" text-anchor="middle">Grandma</text>
+    <text x="980" y="522" font-size="19" font-family="Georgia, serif" fill="#333" text-anchor="middle">Warm wishes</text>
+    <text x="980" y="548" font-size="16" font-style="italic" font-family="Georgia, serif" fill="#444" text-anchor="middle">From Sam</text>
   </g>
 </svg>
