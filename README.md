@@ -1,70 +1,60 @@
-# Plain template (HTML, CSS, JS)
+# Tag It (Gift 5)
 
-Base for the plain-stack gift apps. No build step, no dependencies, no third-party scripts. MIT licensed.
+Type names and a short note, pick a style, and print a sheet of gift tags on A4 or US Letter. Free, MIT licensed, provided as-is.
 
-## Use it
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
 
-1. Copy this folder to `apps/gift-NN-<slug>/` (it is push-ready as its own repo).
-2. In `index.html` set `data-gift="N"` on `<html>` (the gift number from `series-config.json`), set `data-skin` (`warm` or `utility`), replace `APP NAME` and the `REPLACE` text, and add your app markup inside `<main>`.
-3. Put app logic in `app.js` (or new modules). Use token variables from `tokens/tokens.css`; never fork the token files.
-4. Run locally: `python3 -m http.server 90NN` in this folder (NN = two-digit gift number, so 9001 for gift 1; the hub uses 9000), then open http://localhost:90NN (ES modules need http, not `file://`).
-5. Checks: `npm run lint` and `npm run build` (the build step only runs the repo check: LICENSE, README, disclaimer plumbing, no third-party scripts, key-pattern scan).
+Try it: [Tag It](https://gift-05-tag-it.vercel.app/)
 
-## What is shared (do not edit the copies)
+**Your names stay on your device.** They are saved in this browser's `localStorage` so the page is as you left it, and nothing is sent anywhere. There are no accounts, ads or tracking.
 
-- `series-config.json` and `series-config.js`: series name, title pattern, disclaimer, license and hub URLs, the 16 gifts. Edit only `templates/series-config.json`, then run `python execution/scripts/holiday_sync_templates.py`.
-- `tokens/`: tokens, motion primitives (`fx-fade-rise`, `fx-reveal`, `fx-sparkle`, `fx-ribbon`, `fx-confetti`) and `graphics.js` helpers. Frozen at end of Dec 14.
-- `scripts/check-repo.mjs`: shared repo check, also run in CI.
+## How to use
 
-## Shell
+1. Type the names, one per line (up to 100, 32 characters each).
+2. Optionally add a "From" name and a short note (up to 70 characters). Both print on every tag.
+3. Choose a style: Classic (framed, centered), Ribbon (colored band) or Plain (light on ink).
+4. Choose the paper, A4 or US Letter. The app picks one from your language and you can change it.
+5. Check the preview, then press **Print or save as PDF**. In the print dialog use the same paper size, scale 100%, and turn headers and footers off. Choose "Save as PDF" to keep a file.
+6. Cut along the dashed lines and punch the circle for string. Use **Clear and start over** on a shared computer.
 
-`shell.js` renders the header and footer from config: disclaimer, MIT link, "Gift N" badge (no total) and hub link, then the author credit ("Made with a red heart by Rupak Ganguly", linked) and a "Follow: Substack | X | LinkedIn" row, both centered on their own lines. The credit and links come from `author` in `series-config.json` (single source, synced by `holiday_sync_templates.py`); never retype them. Favicons (`favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`) are generated per app by `execution/scripts/holiday_favicons.py --app . --patch-html` (accent from the gift's config; Next.js: `--out public`). `share.js` provides the share button (Web Share API, copy-link fallback). Copy is never retyped per app.
+## Stack
 
-## Data and "Data as of"
+Plain HTML, CSS and ES modules. No dependencies, no build step, no backend, no third-party scripts, no API keys, system fonts only. Settings are in `localStorage` under `tagit.v1`.
 
-Put data in `data/*.json` with a `dataAsOf` field and call `loadData("name")` from `app.js`; the "Data as of" line fills itself.
+## Run it
+
+```
+python3 -m http.server 9005   # then open http://localhost:9005 (ES modules need http, not file://)
+npm test                      # layout arithmetic and text rules (node:test, Node 20+)
+npm run lint
+npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
+node --experimental-websocket scripts/browser-check.mjs [outDir]   # optional: needs Google Chrome (and poppler for the PDF read-back)
+```
+
+## How it works
+
+- Tags are 88 x 48 mm. With 10 mm margins and 4 mm gaps, both A4 (210 x 297 mm) and US Letter (215.9 x 279.4 mm) fit 2 columns x 5 rows, 10 tags a sheet. The grid is computed in `layout.js` from the paper size and checked by tests with hand-worked numbers.
+- Long names step down through four font sizes and wrap; names over 32 characters are shortened and the app says so.
+- Printing uses an `@page` rule set from the chosen paper (`size: A4` or `Letter`, margin 0). Chrome honors it. Safari and some printers use the paper size chosen in the print dialog, so pick the same one there.
+- The ribbon style prints a block of color. If a browser leaves it blank, turn on "Background graphics".
+- Names are inserted as text, never as markup.
+
+## Files
+
+`layout.js` grid, limits and text rules (pure, tested); `app.js` UI; `styles.css`; `tests/`; `scripts/browser-check.mjs`.
 
 ## Open Graph
 
-Per-app image slot: `og/og.png` (1200 x 630). Replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists. Check the preview on the unlisted URL before release and never change the image afterwards.
-
-## Motion
-
-Animate `transform` and `opacity` only. Define animations inside `@media (prefers-reduced-motion: no-preference)`. See `tokens/motion.css`. No external assets.
-
-## Security
-
-`vercel.json` sets a strict Content-Security-Policy (self only), which also blocks accidental third-party scripts. Inline `<script>` is not allowed by it.
+`og/og.png` is an original 1200 x 630 image (source `og/og.svg`, rendered with `rsvg-convert`). Its tags point at https://gift-05-tag-it.vercel.app/ ; check the preview on that URL.
 
 ## Attributions
 
-List any third-party art, fonts or code here (none by default).
+All art (hero tag, tag designs, favicon, OG image) is original and drawn in code. System fonts only. No third-party assets or code.
 
 ## Responsive checklist
 
-- [ ] Viewport meta (`width=device-width, initial-scale=1, viewport-fit=cover`) or Next.js `viewport` export present (enforced by `check-repo.mjs`).
-- [ ] No horizontal scroll at 320 px wide; test 320, 375, 414, 768.
-- [ ] Mobile-first CSS; breakpoints 360, 600, 900 px; fluid type and spacing from tokens.
-- [ ] Tap targets at least 44x44 px (`--tap`); spacing between adjacent targets.
-- [ ] Inputs at 16 px font-size minimum (no iOS zoom).
-- [ ] `100dvh`, never `100vh`; safe-area insets respected (`--safe-*`).
-- [ ] Canvas sized with `fitCanvas()` (devicePixelRatio); SVG uses viewBox and `width: 100%`.
-- [ ] Every hover effect has a touch equivalent (`:active` or `:focus-visible`); use `@media (hover: hover)`.
-- [ ] Print output unchanged.
-- [ ] Checked on a real phone before release (not done by the foundation build).
+Built mobile-first on the template base. Checked in headless Chrome at 320, 375, 414 and 768 px (no horizontal scroll, tap targets at least 44 px, the sheet preview scales to the screen width). Not yet checked on a real phone (needs author test). Printing from a phone is not tested.
 
 ## License
 
 MIT, see `LICENSE`. Hosting: Vercel (`*.vercel.app`).
-
-## App README (required in every gift repo)
-
-Each gift's README starts with its title, a one-paragraph description, then these lines, each on its own line:
-
-```
-Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
-
-Try it: [<App name>](https://gift-NN-<slug>.vercel.app/)
-```
-
-Then a `## How to use` section (numbered, step by step, using the exact button and field names from the UI, with separate sender and receiver paths where the app has both), placed before `## Stack`. Take the hub and app URLs from `series-config.json`; fill the app link once the Vercel URL exists.
