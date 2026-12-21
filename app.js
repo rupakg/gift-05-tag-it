@@ -2,7 +2,8 @@
 import config from "./series-config.js";
 import { getGift, renderHeader, renderFooter, applyGiftTheme } from "./shell.js";
 import { initShare } from "./share.js";
-import { PAPER, TAG, MARGIN, GAP, LIMITS, STYLES, grid, parseNames, clean, nameTier, paginate, guessPaper } from "./layout.js";
+import { ICONS, ICON_KEYS } from "./icons.js";
+import { PAPER, TAG, MARGIN, GAP, LIMITS, STYLES, COLORS, COLOR_KEYS, grid, parseNames, clean, nameTier, paginate, guessPaper } from "./layout.js";
 
 const gift = getGift(document.documentElement.dataset.gift);
 if (!gift) throw new Error("Set <html data-gift> to a gift number from series-config.json");
@@ -20,7 +21,7 @@ initShare({
 const KEY = "tagit.v1";
 const $ = (id) => document.getElementById(id);
 const els = { names: $("names"), from: $("from"), note: $("note"), sheets: $("sheets"), namesStatus: $("names-status"), sheetStatus: $("sheet-status") };
-const DEFAULTS = () => ({ names: "Ana\nBen\nCarmen\nDev", from: "", note: "Happy holidays", style: "classic", paper: guessPaper(navigator.language || "") });
+const DEFAULTS = () => ({ names: "Ana\nBen\nCarmen\nDev", from: "", note: "Happy holidays", style: "classic", color: "red", icon: "tree", paper: guessPaper(navigator.language || "") });
 
 function load() {
   try {
@@ -32,6 +33,8 @@ function load() {
         from: typeof s.from === "string" ? s.from : d.from,
         note: typeof s.note === "string" ? s.note : d.note,
         style: STYLES.includes(s.style) ? s.style : d.style,
+        color: COLOR_KEYS.includes(s.color) ? s.color : d.color,
+        icon: ICON_KEYS.includes(s.icon) ? s.icon : d.icon,
         paper: PAPER[s.paper] ? s.paper : d.paper,
       };
     }
@@ -46,27 +49,45 @@ function readState() {
   return {
     names: els.names.value, from: els.from.value, note: els.note.value,
     style: document.querySelector('input[name="style"]:checked')?.value || "classic",
+    color: document.querySelector('input[name="color"]:checked')?.value || "red",
+    icon: document.querySelector('input[name="icon"]:checked')?.value || "tree",
     paper: document.querySelector('input[name="paper"]:checked')?.value || "A4",
   };
 }
 function writeState(s) {
   els.names.value = s.names; els.from.value = s.from; els.note.value = s.note;
   document.querySelector(`input[name="style"][value="${s.style}"]`).checked = true;
+  document.querySelector(`input[name="color"][value="${s.color}"]`).checked = true;
+  document.querySelector(`input[name="icon"][value="${s.icon}"]`).checked = true;
   document.querySelector(`input[name="paper"][value="${s.paper}"]`).checked = true;
 }
 
+// Color and icon pickers are built here from COLORS and ICONS so the lists live in one place.
+function chip(name, value, label, faceHtml, extraClass = "") {
+  const l = document.createElement("label"); l.className = "chip";
+  const i = document.createElement("input"); i.type = "radio"; i.name = name; i.value = value;
+  const f = document.createElement("span"); f.className = `chip-face ${extraClass}`; f.innerHTML = faceHtml; f.title = label;
+  const t = document.createElement("span"); t.className = "sr-only"; t.textContent = label;
+  l.append(i, f, t); return l;
+}
+$("color-choices").append(...COLOR_KEYS.map((k) => { const c = chip("color", k, COLORS[k].label, "", "chip-swatch"); c.querySelector(".chip-face").style.setProperty("--c", COLORS[k].hex); return c; }));
+$("icon-choices").append(...ICON_KEYS.map((k) => chip("icon", k, k === "none" ? "No icon" : ICONS[k].label, k === "none" ? '<span class="chip-none">None</span>' : ICONS[k].svg)));
+
 function p(cls, text) { const n = document.createElement("p"); n.className = cls; n.textContent = text; return n; }
 
-function tagEl(t, style) {
+function tagEl(t, style, color, icon) {
   const a = document.createElement("article");
   a.className = `tag tag--${style} tier-${nameTier(t.to)}`;
+  a.style.setProperty("--c", COLORS[color].hex);
   a.style.width = `${TAG.w}mm`; a.style.height = `${TAG.h}mm`;
   const hole = document.createElement("span"); hole.className = "tag-hole";
+  const ic = document.createElement("div"); ic.className = "tag-icon"; ic.setAttribute("aria-hidden", "true");
+  if (icon !== "none") ic.innerHTML = ICONS[icon].svg;
   const body = document.createElement("div"); body.className = "tag-body";
   body.append(p("tag-label", "To"), p("tag-name", t.to));
   if (t.note) body.append(p("tag-note", t.note));
   if (t.from) body.append(p("tag-from", `From ${t.from}`));
-  a.append(hole, body);
+  a.append(hole, ic, body);
   return a;
 }
 
@@ -100,7 +121,7 @@ function render() {
     sheet.style.paddingLeft = `${g.left}mm`; sheet.style.paddingTop = `${g.top}mm`;
     const grd = document.createElement("div"); grd.className = "sheet-grid";
     grd.style.gridTemplateColumns = `repeat(${g.cols}, ${TAG.w}mm)`; grd.style.gap = `${GAP}mm`;
-    for (const t of tags) grd.append(tagEl(t, state.style));
+    for (const t of tags) grd.append(tagEl(t, state.style, state.color, state.icon));
     sheet.append(grd); wrap.append(sheet); frag.append(wrap);
   });
   els.sheets.replaceChildren(frag);

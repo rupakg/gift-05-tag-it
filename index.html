@@ -67,8 +67,16 @@
         <fieldset class="choice">
           <legend>Style</legend>
           <label class="tap-row"><input type="radio" name="style" value="classic"> Classic <span class="opt">framed, centered</span></label>
-          <label class="tap-row"><input type="radio" name="style" value="ribbon"> Ribbon <span class="opt">colored band</span></label>
-          <label class="tap-row"><input type="radio" name="style" value="plain"> Plain <span class="opt">light on ink</span></label>
+          <label class="tap-row"><input type="radio" name="style" value="ribbon"> Ribbon <span class="opt">solid color strip</span></label>
+          <label class="tap-row"><input type="radio" name="style" value="plain"> Plain <span class="opt">clean line</span></label>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Border color</legend>
+          <div class="chips" id="color-choices"></div>
+        </fieldset>
+        <fieldset class="choice">
+          <legend>Icon <span class="opt">(shown on the left of the tag)</span></legend>
+          <div class="chips" id="icon-choices"></div>
         </fieldset>
         <fieldset class="choice">
           <legend>Paper</legend>
@@ -86,7 +94,7 @@
             <li>In the print dialog, choose the same paper size you picked here, scale 100% (not "fit to page"), and turn headers and footers off.</li>
             <li>To save a PDF, pick "Save as PDF" as the printer (Chrome) or the PDF menu at the bottom left (Safari on a Mac).</li>
             <li>Tags are 88 x 48 mm. Cut along the dashed lines and punch the circle for string.</li>
-            <li>The ribbon style uses a block of color. Turn on "Background graphics" in Chrome if it prints blank.</li>
+            <li>Borders, icons and the ribbon strip are printed in color. Turn on "Background graphics" in Chrome if it prints blank.</li>
           </ul>
         </details>
         <p class="hint">Your names and settings are saved only in this browser on this device. Nothing is sent anywhere. Use "Clear and start over" on a shared computer.</p>

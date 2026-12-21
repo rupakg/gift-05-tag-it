@@ -17,6 +17,9 @@ export const MARGIN = 10;
 export const GAP = 4;
 export const LIMITS = { tags: 100, name: 32, from: 30, note: 70 };
 export const STYLES = ["classic", "ribbon", "plain"];
+// Border and accent colors. Fixed hex values (not theme tokens) so a theme change never alters what prints.
+export const COLORS = { red: { label: "Red", hex: "#B3261E" }, green: { label: "Green", hex: "#1E6B3A" }, gold: { label: "Gold", hex: "#9A6B00" }, blue: { label: "Blue", hex: "#1F5F8B" } };
+export const COLOR_KEYS = Object.keys(COLORS);
 
 const fit = (avail, size) => Math.max(0, Math.floor((avail + GAP + 1e-9) / (size + GAP)));
 

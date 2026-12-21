@@ -44,37 +44,53 @@
 .sheet-grid { display: grid; }
 .empty { color: var(--muted); margin: 0; }
 
-/* Tags. Sizes in mm so print and preview match. Colors: ink is near-black, accent is the app accent. */
-.tag { position: relative; box-sizing: border-box; overflow: hidden; border: 0.25mm dashed #8a8a8a; font-family: var(--font-sans); color: #111; break-inside: avoid; }
+/* Tags. Sizes in mm so print and preview match. Ink is near-black; --c is the chosen border color (fixed hex, set per tag in app.js).
+   Layout: a left icon column (hole mark + icon) and a text column. --cut is the tag background, used for icon cutouts. */
+.tag { --cut: #fff; position: relative; box-sizing: border-box; overflow: hidden; display: flex; font-family: var(--font-sans); color: #111; background: #fff; break-inside: avoid; border: 0.7mm solid var(--c); border-radius: 3mm; }
 .tag p { margin: 0; max-width: none; overflow-wrap: anywhere; }
-.tag-hole { position: absolute; top: 4mm; left: 4mm; width: 4mm; height: 4mm; border-radius: 50%; border: 0.3mm solid #555; background: #fff; z-index: 2; }
-.tag-body { position: relative; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
-.tag-label { font-size: 2.6mm; letter-spacing: 0.25em; text-transform: uppercase; color: #555; }
+.tag-hole { position: absolute; top: 3.5mm; left: 4.5mm; width: 4mm; height: 4mm; border-radius: 50%; border: 0.3mm solid #555; background: #fff; z-index: 2; }
+.tag-icon { flex: none; width: 21mm; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding-top: 6mm; color: var(--c); }
+.tag-icon svg { width: 14mm; height: 14mm; display: block; }
+.tag-body { flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 3mm 5mm 3mm 1.5mm; }
+.tag-label { font-size: 2.5mm; letter-spacing: 0.28em; text-transform: uppercase; color: var(--c); font-weight: 600; }
 .tag-name { font-weight: 700; line-height: 1.1; }
-.tag-note { font-size: 3.2mm; line-height: 1.25; color: #333; margin-top: 1.5mm !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.tag-from { font-size: 3mm; color: #444; margin-top: 1.5mm !important; }
-.tier-1 .tag-name { font-size: 9mm; } .tier-2 .tag-name { font-size: 7mm; } .tier-3 .tag-name { font-size: 5.5mm; } .tier-4 .tag-name { font-size: 4.4mm; }
+.tag-note { font-size: 3.2mm; line-height: 1.25; color: #333; margin-top: 1.6mm !important; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.tag-from { font-size: 3mm; color: #444; margin-top: 1.4mm !important; font-style: italic; }
+.tier-1 .tag-name { font-size: 8.5mm; } .tier-2 .tag-name { font-size: 6.6mm; } .tier-3 .tag-name { font-size: 5.1mm; } .tier-4 .tag-name { font-size: 4mm; }
 
+/* Classic: serif, a second thin frame inside the colored border, a dotted divider after the icon. */
 .tag--classic { font-family: var(--font-serif); }
-.tag--classic::before { content: ""; position: absolute; inset: 2mm; border: 0.5mm solid #111; border-radius: 1.5mm; }
-.tag--classic .tag-body { align-items: center; text-align: center; padding: 6mm 9mm 5mm; }
+.tag--classic::before { content: ""; position: absolute; inset: 1.2mm; border: 0.25mm solid var(--c); border-radius: 2mm; opacity: 0.55; pointer-events: none; }
+.tag--classic .tag-icon { border-right: 0.35mm dotted var(--c); margin: 4.5mm 0; padding-top: 2mm; }
+.tag--classic .tag-hole { top: 3.8mm; left: 4.8mm; }
+.tag--classic .tag-body { padding-left: 3mm; align-items: center; text-align: center; }
 .tag--classic .tag-name { font-weight: 600; letter-spacing: -0.01em; }
-.tag--classic .tag-hole { left: 50%; top: 4.5mm; margin-left: -2mm; }
-.tag--classic .tag-body { padding-top: 9mm; }
 
-.tag--ribbon .tag-body { padding: 0; justify-content: flex-start; }
-.tag--ribbon .tag-label { position: absolute; top: 3.6mm; left: 11mm; color: #fff; opacity: 0.9; }
-.tag--ribbon .tag-name { background: var(--accent); color: #fff; height: 19mm; box-sizing: border-box; padding: 0 5mm 2.5mm 11mm; display: flex; align-items: flex-end; width: 100%; }
-.tag--ribbon .tag-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.tag--ribbon .tag-note { margin: 3mm 5mm 0 !important; font-size: 3.6mm; }
-.tag--ribbon .tag-from { margin: 1.5mm 5mm 0 !important; font-style: italic; }
-.tag--ribbon.tier-1 .tag-name { font-size: 7.5mm; } .tag--ribbon.tier-2 .tag-name { font-size: 6mm; } .tag--ribbon.tier-3 .tag-name { font-size: 4.8mm; } .tag--ribbon.tier-4 .tag-name { font-size: 3.9mm; }
+/* Ribbon: a solid color strip on the left with a white icon. */
+.tag--ribbon .tag-icon { --cut: var(--c); background: var(--c); color: #fff; margin: -0.01mm; }
+.tag--ribbon .tag-hole { border-color: #fff; background: #fff; }
+.tag--ribbon .tag-body { padding-left: 5mm; }
+.tag--ribbon .tag-name { border-bottom: 0.5mm solid var(--c); padding-bottom: 1.3mm; }
+.tag--ribbon .tag-icon, .tag--ribbon .tag-icon svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
-.tag--plain .tag-body { padding: 5mm 6mm 5mm 14mm; align-items: flex-start; font-family: var(--font-sans); }
-.tag--plain .tag-label { font-family: var(--font-mono); letter-spacing: 0.1em; }
-.tag--plain .tag-name { padding-bottom: 1.5mm; border-bottom: 0.4mm solid #111; width: 100%; }
-.tag--plain.tier-1 .tag-name { font-size: 8mm; } .tag--plain.tier-2 .tag-name { font-size: 6.5mm; } .tag--plain.tier-3 .tag-name { font-size: 5.2mm; } .tag--plain.tier-4 .tag-name { font-size: 4.2mm; }
-.tag--plain .tag-hole { left: 4mm; top: 4mm; }
+/* Plain: thin colored line, a short color rule above the name. */
+.tag--plain { border-width: 0.45mm; border-radius: 1.5mm; }
+.tag--plain .tag-body { padding-left: 3mm; align-items: flex-start; }
+.tag--plain .tag-name { width: 100%; padding-bottom: 1.3mm; border-bottom: 0.35mm solid #111; }
+.tag--plain .tag-label { font-family: var(--font-mono); letter-spacing: 0.12em; }
+
+/* Color and icon pickers */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { position: relative; display: inline-flex; cursor: pointer; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+.chip-face { box-sizing: border-box; width: 2.9rem; height: 2.9rem; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-md); border: 2px solid var(--border); background: var(--surface); color: var(--text); }
+.chip-face svg { width: 1.7rem; height: 1.7rem; --cut: var(--surface); }
+.chip:hover .chip-face { border-color: var(--muted); }
+.chip input:checked + .chip-face { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.chip input:focus-visible + .chip-face { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chip-swatch::after { content: ""; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--c); }
+.chip-none { font-size: var(--text-xs); font-weight: 600; color: var(--muted); }
 
 /* Print: only the sheets, one per page, no transform, no frame. Paper size comes from the @page rule set in app.js. */
 @media print {
@@ -86,5 +102,5 @@
   .sheet-wrap { width: auto !important; height: auto !important; overflow: visible; border: 0; border-radius: 0; background: none; break-after: page; page-break-after: always; }
   .sheet-wrap:last-child { break-after: auto; page-break-after: auto; }
   .sheet { transform: none; }
-  .tag-name, .tag--ribbon .tag-name { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tag, .tag * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

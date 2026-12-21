@@ -86,3 +86,18 @@ test("paper default: Letter in the US and Canada, A4 elsewhere", () => {
   assert.equal(guessPaper(""), "A4");
   assert.equal(TAG.w + GAP, 92);
 });
+
+// Colors and icons: every color has a 6-digit hex; every icon key has an SVG using currentColor; "none" is allowed and has no SVG.
+import { COLORS, COLOR_KEYS } from "../layout.js";
+import { ICONS, ICON_KEYS } from "../icons.js";
+test("colors are valid hex and icons are drawn in currentColor", () => {
+  assert.deepEqual(COLOR_KEYS, ["red", "green", "gold", "blue"]);
+  for (const k of COLOR_KEYS) assert.match(COLORS[k].hex, /^#[0-9A-Fa-f]{6}$/);
+  assert.equal(ICON_KEYS[0], "none");
+  assert.equal(Object.keys(ICONS).length, 7);
+  for (const k of Object.keys(ICONS)) {
+    assert.match(ICONS[k].svg, /^<svg [^>]*aria-hidden="true"/, k);
+    assert.ok(ICONS[k].svg.includes("currentColor"), k);
+    assert.ok(!/\sid="/.test(ICONS[k].svg), `${k}: no ids, tags repeat the same icon`);
+  }
+});

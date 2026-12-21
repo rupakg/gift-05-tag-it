@@ -12,7 +12,7 @@ Try it: [Tag It](https://gift-05-tag-it.vercel.app/)
 
 1. Type the names, one per line (up to 100, 32 characters each).
 2. Optionally add a "From" name and a short note (up to 70 characters). Both print on every tag.
-3. Choose a style: Classic (framed, centered), Ribbon (colored band) or Plain (light on ink).
+3. Choose a style: Classic (double frame, centered), Ribbon (solid color strip) or Plain (clean line). Pick a border color (red, green, gold or blue) and an icon for the left of the tag: tree, star, holly, gift, snowflake, candy cane, bell or none.
 4. Choose the paper, A4 or US Letter. The app picks one from your language and you can change it.
 5. Check the preview, then press **Print or save as PDF**. In the print dialog use the same paper size, scale 100%, and turn headers and footers off. Choose "Save as PDF" to keep a file.
 6. Cut along the dashed lines and punch the circle for string. Use **Clear and start over** on a shared computer.
@@ -36,12 +36,12 @@ node --experimental-websocket scripts/browser-check.mjs [outDir]   # optional: n
 - Tags are 88 x 48 mm. With 10 mm margins and 4 mm gaps, both A4 (210 x 297 mm) and US Letter (215.9 x 279.4 mm) fit 2 columns x 5 rows, 10 tags a sheet. The grid is computed in `layout.js` from the paper size and checked by tests with hand-worked numbers.
 - Long names step down through four font sizes and wrap; names over 32 characters are shortened and the app says so.
 - Printing uses an `@page` rule set from the chosen paper (`size: A4` or `Letter`, margin 0). Chrome honors it. Safari and some printers use the paper size chosen in the print dialog, so pick the same one there.
-- The ribbon style prints a block of color. If a browser leaves it blank, turn on "Background graphics".
+- Borders, icons and the ribbon strip print in color. If a browser leaves the ribbon strip blank, turn on "Background graphics".
 - Names are inserted as text, never as markup.
 
 ## Files
 
-`layout.js` grid, limits and text rules (pure, tested); `app.js` UI; `styles.css`; `tests/`; `scripts/browser-check.mjs`.
+`layout.js` grid, limits, colors and text rules (pure, tested); `icons.js` the holiday icons; `app.js` UI; `styles.css`; `tests/`; `scripts/browser-check.mjs`.
 
 ## Open Graph
 
