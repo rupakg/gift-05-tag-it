@@ -4,7 +4,7 @@ import { grid, sheetCount, parseNames, nameTier, paginate, guessPaper, clean, LI
 
 // Hand-checked: A4 usable width 190 mm. 2 tags = 2*88 + 4 = 180 <= 190; 3 tags = 3*88 + 8 = 272 > 190. So 2 columns.
 // Usable height 277. 5 rows = 5*48 + 4*4 = 256 <= 277; 6 rows = 6*48 + 5*4 = 308 > 277. So 5 rows.
-test("A4 grid is 2 x 5 = 10 tags, centred", () => {
+test("A4 grid is 2 x 5 = 10 tags, centered", () => {
   const g = grid("A4");
   assert.deepEqual([g.cols, g.rows, g.perSheet], [2, 5, 10]);
   assert.equal(g.usedW, 180);
@@ -14,7 +14,7 @@ test("A4 grid is 2 x 5 = 10 tags, centred", () => {
 });
 
 // Letter usable width 195.9, 2 columns = 180 fits. Usable height 259.4: 5 rows = 256 fits, 6 rows = 308 does not.
-test("Letter grid is 2 x 5 = 10 tags, centred", () => {
+test("Letter grid is 2 x 5 = 10 tags, centered", () => {
   const g = grid("Letter");
   assert.deepEqual([g.cols, g.rows, g.perSheet], [2, 5, 10]);
   assert.ok(Math.abs(g.left - 17.95) < 1e-9);
