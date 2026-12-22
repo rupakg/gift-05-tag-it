@@ -1,5 +1,7 @@
 # Tag It (Gift 5)
 
+![Tag It preview](og/og.png)
+
 Type names and a short note, pick a style, and print a sheet of gift tags on A4 or US Letter. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
